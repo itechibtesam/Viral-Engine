@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViralEngine | Creator AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght=500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. Root Variables & Global Styling --- */
+        :root {
+            /* Palette: Inspired by TikTok but unique (Neon Purple & Electric Cyan) */
+            --bg-dark: #0f0f13;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --primary-neon: #00f2ea; /* Electric Cyan */
+            --secondary-neon: #ff0050; /* Hot Pink/Magenta */
+            --accent-purple: #8A2BE2; /* Blue Violet */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- 2. Animated Background Blobs --- */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.6;
+            animation: float 10s infinite alternate;
+        }
+        .blob-1 { width: 400px; height: 400px; background: var(--secondary-neon); top: -100px; left: -100px; }
+        .blob-2 { width: 300px; height: 300px; background: var(--primary-neon); bottom: -50px; right: -50px; animation-delay: 2s; }
+        .blob-3 { width: 350px; height: 350px; background: var(--accent-purple); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-duration: 15s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, 40px) scale(1.1); }
+        }
+
+        /* --- 3. Frosted Glass Container --- */
+        .glass-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #fff, var(--primary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- 4. Dropdowns and Inputs --- */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none; /* Remove default arrow */
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300f2ea%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--secondary-neon);
+            box-shadow: 0 0 15px rgba(255, 0, 80, 0.3);
+        }
+
+        /* --- 5. Buttons --- */
+        .btn-generate {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--secondary-neon), var(--accent-purple));
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 80, 0.4);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        /* --- 6. Output Area --- */
+        .output-container {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .output-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 150px;
+            max-height: 250px;
+            overflow-y: auto;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ececec;
+            white-space: pre-wrap; /* Preserves line breaks */
+            display: none; /* Hidden initially */
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .output-box::-webkit-scrollbar { width: 8px; }
+        .output-box::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        .output-box::-webkit-scrollbar-thumb { background: var(--primary-neon); border-radius: 4px; }
+
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none; /* Hidden initially */
+        }
+
+        .btn-copy:hover {
+            background: var(--primary-neon);
+            color: black;
+        }
+
+        /* --- 7. Loading and Errors --- */
+        .loader {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-neon);
+            animation: spin 1s ease-in-out infinite;
+            margin: 20px auto;
+        }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="glass-container">
+        <h1>VIRAL<span style="color:var(--primary-neon)">ENGINE</span></h1>
+        <p class="subtitle">Algorithm-Optimized Content Generator</p>
+
+        <div class="input-group">
+            <label for="contentType">What do you need?</label>
+            <select id="contentType">
+                <option value="" disabled selected>Select an Option</option>
+                <option value="Viral Hook">Viral Hook (First 3 seconds)</option>
+                <option value="Viral Hashtags">Viral Hashtags (High & Low Competition)</option>
+                <option value="Viral Description">Viral Description / Caption</option>
+                <option value="Viral Title Ideas">Viral Title Ideas (Click-Through Optimized)</option>
+                <option value="Viral Keywords">Viral SEO Keywords</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="platform">Select Platform</label>
+            <select id="platform">
+                <option value="" disabled selected>Select Platform</option>
+                <option value="Instagram">Instagram (Reels/Post)</option>
+                <option value="YouTube">YouTube (Shorts/Long Form)</option>
+                <option value="TikTok">TikTok</option>
+            </select>
+        </div>
+        
+        <div class="input-group">
+            <label for="userContext">Topic / Niche (Optional)</label>
+            <input type="text" id="userContext" placeholder="e.g. Fitness, Cooking, Tech Review">
+        </div>
+
+        <button class="btn-generate" onclick="generateContent()">Generate Virality</button>
+        <div class="error-msg" id="errorMsg">⚠️ Please select both options to generate.</div>
+
+        <div class="loader" id="loader"></div>
+
+        <div class="output-container">
+            <button class="btn-copy" id="copyBtn" onclick="copyToClipboard()">Copy</button>
+            <div class="output-box" id="outputContent">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------------------------------------------------------
+        // CONFIGURATION: GROQ API (100% Free - No Payment Info)
+        // ---------------------------------------------------------
+        // YOUR API KEY IS SAFELY PLACED HERE
+        const GROQ_API_KEY = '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';
+        
+        // CORRECTED MODEL ID to the latest Llama 3 version on Groq
+        const GROQ_MODEL = "llama-3.3-70b-versatile"; 
+        // ---------------------------------------------------------
+
+        async function generateContent() {
+            const type = document.getElementById('contentType').value;
+            const platform = document.getElementById('platform').value;
+            const topic = document.getElementById('userContext').value || "General Niche";
+            
+            const errorMsg = document.getElementById('errorMsg');
+            const loader = document.getElementById('loader');
+            const outputBox = document.getElementById('outputContent');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // 1. Validation (Compulsory Check)
+            if (!type || !platform) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+
+            // 2. UI Loading State
+            outputBox.style.display = 'none';
+            copyBtn.style.display = 'none';
+            loader.style.display = 'block';
+
+            // 3. Construct the "Algorithm Expert" Prompt
+            const systemPrompt = `You are a world-class Social Media Algorithm Expert for ${platform}. 
+            Your goal is to maximize engagement, watch time, and shareability based on the latest viral trends.
+            
+            The user wants: ${type}
+            For the Niche/Topic: ${topic}
+
+            INSTRUCTIONS (Focus on Virality):
+            1. Act as if you know the exact triggers that make the ${platform} algorithm push content (e.g., high text-on-screen density for Reels, curiosity gap for YouTube Titles).
+            2. Be extremely creative, punchy, and controversial if needed to maximize click-through rate (CTR) and audience retention.
+            3. Output strictly the requested content formatted clearly with bullet points or numbered lists where appropriate. Do not add introductory conversational filler like "Here are your ideas".
+            4. If generating hooks, provide 3 short, high-impact variations.
+            5. If generating hashtags, mix 3 High-Volume, 5 Mid-Volume, and 3 Niche tags.`;
+
+            try {
+                // 4. Call Groq API
+                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${GROQ_API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: GROQ_MODEL, 
+                        messages: [
+                            { role: "system", content: systemPrompt },
+                            { role: "user", content: `Generate: ${type}` } 
+                        ],
+                        temperature: 0.8, 
+                        max_tokens: 1024
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error || !data.choices || data.choices.length === 0) {
+                    throw new Error(data.error?.message || "API returned an empty or invalid response.");
+                }
+
+                const generatedText = data.choices[0].message.content;
+
+                // 5. Display Result
+                loader.style.display = 'none';
+                outputBox.innerText = generatedText;
+                outputBox.style.display = 'block';
+                copyBtn.style.display = 'block';
+
+            } catch (error) {
+                loader.style.display = 'none';
+                // Show a helpful error message to the user
+                outputBox.innerText = `❌ Error: ${error.message}.\n\nDouble-check your Groq API Key and make sure the model ID is correct.`;
+                outputBox.style.display = 'block';
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // CORRECTED COPY FUNCTION using modern navigator.clipboard API
+        // ------------------------------------------------------------------
+        function copyToClipboard() {
+            // Get the text from the output box
+            const text = document.getElementById('outputContent').innerText;
+            
+            // Use the modern Clipboard API
+            navigator.clipboard.writeText(text).then(() => {
+                // Success feedback
+                const btn = document.getElementById('copyBtn');
+                btn.innerText = "Copied!";
+                // Revert button text after 2 seconds
+                setTimeout(() => { btn.innerText = "Copy"; }, 2000);
+            }).catch(err => {
+                // Error feedback (e.g., if running on a non-secure HTTP page)
+                console.error('Could not copy text: ', err);
+                const btn = document.getElementById('copyBtn');
+                btn.innerText = "Error!";
+                setTimeout(() => { btn.innerText = "Copy"; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
